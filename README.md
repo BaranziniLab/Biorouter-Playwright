@@ -13,11 +13,11 @@ This extension is a thin Python wrapper that delegates to Microsoft's published 
 - **Node.js 18+** ([download](https://nodejs.org)) — required because the underlying MCP server is a Node package.
 - BioRouter v1.20.0 or later.
 
-## Install
+## BioRouter Extension
 
-1. Download `playwrightagent.brxt` from the [latest release](https://github.com/BaranziniLab/PlaywrightAgent/releases).
-2. Open BioRouter → **Extensions** → **Add Extension** and drop the `.brxt` file in.
-3. Toggle the extension on. Its tools are now available in every session.
+**[Download playwrightagent.brxt](https://github.com/BaranziniLab/PlaywrightAgent/releases/latest/download/playwrightagent.brxt)**
+
+Drag the `.brxt` file into BioRouter's **Extensions → Add extension** dialog. BioRouter will install the virtual environment automatically — no credentials required. Then toggle the extension on and its tools are available in every session.
 
 ## Usage
 
