@@ -1,0 +1,10 @@
+{
+  "name": "playwrightagent",
+  "display_name": "Playwright Agent",
+  "description": "Browser automation MCP server — navigate sites, extract data, fill forms, and automate web research using structured accessibility snapshots. Wraps Microsoft's official @playwright/mcp.",
+  "version": "0.1.0",
+  "entry_point": "playwrightagent",
+  "repository": "https://github.com/BaranziniLab/PlaywrightAgent",
+  "tools_count": 23,
+  "env_vars": []
+}
