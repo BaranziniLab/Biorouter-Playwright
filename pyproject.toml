@@ -2,6 +2,7 @@
 name = "playwrightagent"
 version = "0.1.0"
 description = "BioRouter extension that wraps Microsoft's @playwright/mcp browser-automation MCP server."
+license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
 dependencies = []
 
