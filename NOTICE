@@ -2,3 +2,8 @@ PlaywrightAgent
 Copyright 2026 Baranzini Lab, University of California, San Francisco
 
 Licensed under the Apache License, Version 2.0.
+
+At run time this extension starts Microsoft's @playwright/mcp 0.0.86
+(https://github.com/microsoft/playwright-mcp), Copyright Microsoft
+Corporation, licensed under the Apache License, Version 2.0, which npx
+downloads from the npm registry. No part of it is included in this bundle.

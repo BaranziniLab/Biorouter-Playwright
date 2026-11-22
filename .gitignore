@@ -4,5 +4,8 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+previous/
 *.brxt
 .DS_Store
+.env
+.env.*

@@ -1,17 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "playwrightagent"
-version = "0.1.0"
-description = "BioRouter extension that wraps Microsoft's @playwright/mcp browser-automation MCP server."
+version = "0.2.0"
+description = "Biorouter extension that launches Microsoft's @playwright/mcp at a pinned version with a reviewed tool set."
+readme = "README.md"
 license = {text = "Apache-2.0"}
+authors = [{name = "Baranzini Lab", email = "wanjun.gu@ucsf.edu"}]
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-playwrightagent = "playwrightagent.__main__:main"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+playwrightagent = "playwrightagent.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/playwrightagent"]

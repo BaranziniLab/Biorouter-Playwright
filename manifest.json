@@ -1,10 +1,33 @@
 {
   "name": "playwrightagent",
   "display_name": "Playwright Agent",
-  "description": "Browser automation MCP server — navigate sites, extract data, fill forms, and automate web research using structured accessibility snapshots. Wraps Microsoft's official @playwright/mcp.",
-  "version": "0.1.0",
+  "description": "Browser automation through Microsoft's @playwright/mcp 0.0.86: navigate sites, read pages as accessibility snapshots, fill forms and take screenshots. Needs Node.js. The reviewed tool set excludes browser_run_code_unsafe.",
+  "version": "0.2.0",
   "entry_point": "playwrightagent",
   "repository": "https://github.com/BaranziniLab/PlaywrightAgent",
-  "tools_count": 23,
-  "env_vars": []
+  "license": "Apache-2.0",
+  "tools_count": 24,
+  "env_vars": [
+    {
+      "key": "PLAYWRIGHT_MCP_HEADLESS",
+      "required": false,
+      "auto_propagate": true,
+      "description": "Set to true to run the browser without a window (the default shows one)",
+      "secret": false
+    },
+    {
+      "key": "PLAYWRIGHT_MCP_BROWSER",
+      "required": false,
+      "auto_propagate": true,
+      "description": "Browser to drive: chrome (default), firefox, webkit or msedge",
+      "secret": false
+    },
+    {
+      "key": "PLAYWRIGHT_MCP_ISOLATED",
+      "required": false,
+      "auto_propagate": true,
+      "description": "Set to true to keep the browser profile in memory and save nothing to disk",
+      "secret": false
+    }
+  ]
 }
