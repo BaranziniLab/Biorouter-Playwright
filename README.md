@@ -77,6 +77,29 @@ To move to a newer upstream: change `PLAYWRIGHT_MCP_VERSION` in
 then bump the version with `scripts/version.py`. The release workflow publishes a
 pushed `vX.Y.Z` tag that equals the manifest version.
 
+## Provenance and credits
+
+Runs Playwright MCP 0.0.86 by Microsoft Corporation (Apache-2.0); extension by the Baranzini Lab.
+
+The program below does the work; the Baranzini Lab wrote the extension around it.
+
+### Sources
+
+| Source | Version or commit | Licence | Credit and people | Use and what |
+| --- | --- | --- | --- | --- |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | version 0.0.86 | Apache-2.0 | Microsoft Corporation | launched at run time: @playwright/mcp 0.0.86 from npm; not bundled; its own sources: Playwright |
+| [Playwright](https://github.com/microsoft/playwright) | version 1.66.0-alpha-2026-11-18 | Apache-2.0 | Microsoft Corporation | installed as a dependency: the npm packages playwright and playwright-core 1.66.0-alpha-2026-11-18, which @playwright/mcp 0.0.86 depends on (its package.json); installed with it at run time; not bundled |
+
+Changes for Biorouter: Packaging only: the lab wrote Playwright for Biorouter (launcher, policy and packaging) around the program.
+
+### Contributors
+
+- Wanjun Gu, Baranzini Lab, UCSF: author
+
+The copyright lines and licences of the components above are in `NOTICE`.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
+
 ## License
 
 Apache-2.0. See `NOTICE` for the upstream server's attribution.

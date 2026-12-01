@@ -1,9 +1,33 @@
-PlaywrightAgent
+Playwright for Biorouter
 Copyright 2026 Baranzini Lab, University of California, San Francisco
 
 Licensed under the Apache License, Version 2.0.
 
-At run time this extension starts Microsoft's @playwright/mcp 0.0.86
-(https://github.com/microsoft/playwright-mcp), Copyright Microsoft
-Corporation, licensed under the Apache License, Version 2.0, which npx
-downloads from the npm registry. No part of it is included in this bundle.
+This repository and its .brxt bundle hold only the Baranzini Lab's launcher
+(src/playwrightagent/) and its reviewed list of 24 tool names. At run time the
+launcher starts Microsoft's @playwright/mcp 0.0.86 from npm. Its dependencies are installed at run time. No part of them
+is included in this repository or in the bundle.
+
+Components
+
+This extension copies from, bundles, launches or depends on the components
+below, as each one's first line says. Each keeps its own copyright and licence.
+
+* Playwright MCP, version 0.0.86, launched at run time
+  https://github.com/microsoft/playwright-mcp
+  Copyright (c) Microsoft Corporation.
+  Licence: Apache-2.0
+  Credit: Microsoft Corporation
+  @playwright/mcp 0.0.86 from npm; not bundled
+
+* Playwright, version 1.66.0-alpha-2026-11-18, installed as a dependency
+  https://github.com/microsoft/playwright
+  Copyright (c) Microsoft Corporation
+  Licence: Apache-2.0
+  Credit: Microsoft Corporation
+  the npm packages playwright and playwright-core 1.66.0-alpha-2026-11-18, which @playwright/mcp 0.0.86 depends on (its package.json); installed with it at run time; not bundled
+
+Sources, data and services, and the people behind them: the "Provenance and
+credits" section of README.md.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
