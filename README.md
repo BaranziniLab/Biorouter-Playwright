@@ -7,7 +7,7 @@ Browser automation for Biorouter through Microsoft's official
 read pages as accessibility snapshots (no vision model needed), click, type,
 fill forms and take screenshots.
 
-Current version: **0.2.1**
+Current version: **0.2.2**
 
 This is a Biorouter extension (a `.brxt` bundle). Install it from BAAM in
 Biorouter, or from a file:

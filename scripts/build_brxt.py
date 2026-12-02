@@ -20,8 +20,8 @@ HTTP targets. It refuses unless:
   file, so a dropped skill would keep its old text forever);
 * the server starts over stdio and lists exactly the pinned tool set in
   tests/expected_tools.json, and manifest.tools_count is its size;
-* with --previous, the name and repository are unchanged and the version moved
-  forward.
+* with --previous, the name is unchanged and the version moved forward; the
+  repository is unchanged or uses an approved rename in a patch release.
 
 The bundle is built from an explicit allowlist with fixed timestamps, so the
 same tree always gives the same bytes.
@@ -54,6 +54,15 @@ ENV = re.compile(r"[A-Z][A-Z0-9_]{0,127}")
 README_VERSION = re.compile(r"Current version: \*\*(\d+\.\d+\.\d+)\*\*")
 INIT_VERSION = re.compile(r'(?m)^__version__ = "([^"]+)"')
 ZIP_TIME = (2020, 1, 1, 0, 0, 0)
+
+# The December 2026 approved BAAM renames. The source URLs are the exact
+# values in the release manifests, which predate some GitHub renames.
+APPROVED_REPOSITORY_RENAMES = {
+    "playwrightagent": (
+        "https://github.com/BaranziniLab/PlaywrightAgent",
+        "https://github.com/BaranziniLab/biorouter-playwright",
+    ),
+}
 
 
 class Refused(SystemExit):
@@ -169,11 +178,24 @@ def check(root: Path, previous: Optional[Path] = None, *, probe: bool = True) ->
             previous_manifest = json.loads(archive.read("manifest.json"))
         if previous_manifest.get("name") != name:
             raise Refused("the manifest name changed since the previous release.")
-        if previous_manifest.get("repository") != manifest["repository"]:
-            raise Refused("the manifest repository changed since the previous release.")
-        previous_version = str(previous_manifest.get("version", "0.0.0"))
-        previous_core = re.match(r"\d+\.\d+\.\d+", previous_version)
-        if previous_core and _version_tuple(version) <= _version_tuple(previous_core.group(0)):
+        previous_repository = previous_manifest.get("repository")
+        repository = manifest["repository"]
+        previous_version = previous_manifest.get("version", "0.0.0")
+        previous_core = VERSION.match(str(previous_version))
+        current_parts = _version_tuple(version)
+        previous_parts = _version_tuple(previous_core.group(0)) if previous_core else ()
+        if previous_repository != repository:
+            approved_pair = APPROVED_REPOSITORY_RENAMES.get(name)
+            if approved_pair != (previous_repository, repository):
+                raise Refused("the manifest repository changed since the previous release.")
+            if (
+                "version" not in previous_manifest
+                or not isinstance(previous_version, str)
+                or not VERSION.fullmatch(previous_version)
+                or previous_parts[:2] != current_parts[:2]
+            ):
+                raise Refused("an approved manifest repository change requires a patch release.")
+        if previous_parts and current_parts <= previous_parts:
             raise Refused(f"version {version} does not move forward from {previous_version}.")
         previous_skills = {n for n in previous_names if n.startswith("skills/") and n.endswith("/SKILL.md")}
         current_skills = {f"skills/{s}/SKILL.md" for s in found}

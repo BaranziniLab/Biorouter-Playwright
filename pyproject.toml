@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "playwrightagent"
-version = "0.2.1"
+version = "0.2.2"
 description = "Biorouter extension that launches Microsoft's @playwright/mcp at a pinned version with a reviewed tool set."
 readme = "README.md"
 license = {text = "Apache-2.0"}
