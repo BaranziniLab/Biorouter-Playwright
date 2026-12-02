@@ -1,10 +1,10 @@
 {
   "name": "playwrightagent",
-  "display_name": "Playwright Agent",
+  "display_name": "Playwright for Biorouter",
   "description": "Browser automation through Microsoft's @playwright/mcp 0.0.86: navigate sites, read pages as accessibility snapshots, fill forms and take screenshots. Needs Node.js. The reviewed tool set excludes browser_run_code_unsafe.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "entry_point": "playwrightagent",
-  "repository": "https://github.com/BaranziniLab/PlaywrightAgent",
+  "repository": "https://github.com/BaranziniLab/biorouter-playwright",
   "license": "Apache-2.0",
   "tools_count": 24,
   "env_vars": [
