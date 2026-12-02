@@ -2,7 +2,7 @@
   "name": "playwrightagent",
   "display_name": "Playwright Agent",
   "description": "Browser automation through Microsoft's @playwright/mcp 0.0.86: navigate sites, read pages as accessibility snapshots, fill forms and take screenshots. Needs Node.js. The reviewed tool set excludes browser_run_code_unsafe.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "playwrightagent",
   "repository": "https://github.com/BaranziniLab/PlaywrightAgent",
   "license": "Apache-2.0",

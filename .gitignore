@@ -6,6 +6,7 @@ dist/
 build/
 previous/
 *.brxt
+!extensions/playwrightagent.brxt
 .DS_Store
 .env
 .env.*

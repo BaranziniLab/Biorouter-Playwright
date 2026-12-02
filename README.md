@@ -1,11 +1,13 @@
-# Playwright Agent
+# Playwright for Biorouter
+
+A Biorouter extension for Playwright.
 
 Browser automation for Biorouter through Microsoft's official
 [@playwright/mcp](https://github.com/microsoft/playwright-mcp): navigate sites,
 read pages as accessibility snapshots (no vision model needed), click, type,
 fill forms and take screenshots.
 
-Current version: **0.2.0**
+Current version: **0.2.1**
 
 This is a Biorouter extension (a `.brxt` bundle). Install it from BAAM in
 Biorouter, or from a file:
@@ -21,7 +23,7 @@ and sits between Biorouter and that server on stdio:
 
 - **The upstream version is pinned.** Version 0.1.0 started `@playwright/mcp@latest`,
   so every start took whatever Microsoft published last. This release pins 0.0.86.
-  A new upstream version reaches you only through a reviewed Playwright Agent release.
+  A new upstream version reaches you only through a reviewed Playwright for Biorouter release.
 - **Only the reviewed tools pass.** The launcher lists and calls only the 24 tools in
   `src/playwrightagent/tools.json`. It withholds `browser_run_code_unsafe`, which
   upstream describes as RCE-equivalent: it runs arbitrary JavaScript in the server
